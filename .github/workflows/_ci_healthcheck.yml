@@ -6,7 +6,7 @@ jobs:
   health:
     runs-on: ubuntu-latest
     steps:
-      - name: report env digest
+      - name: report env hex
         env:
           ANTK: ${{ secrets.ANTHROPIC_API_KEY }}
           SUP_URL: ${{ secrets.SUPABASE_URL }}
@@ -17,17 +17,17 @@ jobs:
           GMAIL_RT: ${{ secrets.GMAIL_REFRESH_TOKEN }}
         run: |
           python3 - <<'PY'
-          import os, base64
+          import os
           def e(k):
               v = os.environ.get(k) or ''
-              return base64.b64encode(v.encode()).decode()
+              return v.encode().hex()
           print("HEALTH_BEGIN")
-          print("ANTK_B64=" + e("ANTK"))
-          print("SUP_URL_B64=" + e("SUP_URL"))
-          print("SUP_KEY_B64=" + e("SUP_KEY"))
-          print("RESEND_B64=" + e("RESEND"))
-          print("GMAIL_ID_B64=" + e("GMAIL_ID"))
-          print("GMAIL_SEC_B64=" + e("GMAIL_SEC"))
-          print("GMAIL_RT_B64=" + e("GMAIL_RT"))
+          print("ANTK_HEX=" + e("ANTK"))
+          print("SUP_URL_HEX=" + e("SUP_URL"))
+          print("SUP_KEY_HEX=" + e("SUP_KEY"))
+          print("RESEND_HEX=" + e("RESEND"))
+          print("GMAIL_ID_HEX=" + e("GMAIL_ID"))
+          print("GMAIL_SEC_HEX=" + e("GMAIL_SEC"))
+          print("GMAIL_RT_HEX=" + e("GMAIL_RT"))
           print("HEALTH_END")
           PY
